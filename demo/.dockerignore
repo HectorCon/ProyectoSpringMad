@@ -1,0 +1,47 @@
+# Directorios de build
+target/
+build/
+
+# Archivos del IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.settings/
+.project
+.classpath
+
+# Archivos del sistema de control de versiones
+.git/
+.gitignore
+
+# Documentación
+README.md
+*.md
+
+# Archivos de Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.yaml
+
+# Archivos de configuración local
+.env
+.env.local
+
+# Logs
+logs/
+*.log
+
+# Archivos temporales
+.tmp/
+.temp/
+
+# Archivos específicos del SO
+.DS_Store
+Thumbs.db
+
+# Scripts de inicio/parada
+start.bat
+stop.bat

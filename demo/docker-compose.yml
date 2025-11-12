@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-turnos
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=TuFuerte@Cl4ve
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - turnos-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 10s bash -c '</dev/tcp/localhost/1433' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  spring-app:
+    build: .
+    container_name: spring-turnos-app
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      - DB_HOST=sqlserver
+      - DB_PORT=1433
+      - DB_USERNAME=sa
+      - DB_PASSWORD=TuFuerte@Cl4ve
+    ports:
+      - "8080:8080"
+    networks:
+      - turnos-network
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+
+networks:
+  turnos-network:
+    driver: bridge
